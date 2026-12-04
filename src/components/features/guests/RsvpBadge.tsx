@@ -33,7 +33,9 @@ export function RsvpBadge({ status, className, size = 'default' }: RsvpBadgeProp
 
   return (
     <Badge
+      variant="outline"
       className={cn(
+        'border-transparent shadow cursor-default transition-none',
         config.className,
         size === 'sm' && 'text-[10px] px-2 py-0',
         className

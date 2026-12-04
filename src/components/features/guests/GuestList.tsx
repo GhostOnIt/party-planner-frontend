@@ -92,10 +92,10 @@ export function GuestList({
   }
 
   return (
-    <div className="rounded-md border">
+    <div className="overflow-hidden rounded-lg border bg-white shadow-sm dark:bg-card">
       <Table>
-        <TableHeader>
-          <TableRow>
+        <TableHeader className="bg-slate-50 dark:bg-muted/50">
+          <TableRow className="hover:bg-transparent">
             <TableHead className="w-12">
               <Checkbox
                 checked={allSelected}
