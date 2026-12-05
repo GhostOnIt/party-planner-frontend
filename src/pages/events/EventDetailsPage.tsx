@@ -18,7 +18,6 @@ import {
   XCircle,
   HelpCircle,
   ListTodo,
-  PiggyBank,
   Sparkles,
   Ban,
   ChevronDown,
@@ -56,7 +55,7 @@ import { useBudgetStats } from '@/hooks/useBudget';
 import { useGuestStats } from '@/hooks/useGuests';
 import { useAuthStore } from '@/stores/authStore';
 import { useFeatureAccess } from '@/hooks/useFeatureAccess';
-import { BUDGET_LABELS } from '@/lib/budgetLabels';
+import { EventBudgetSummary } from '@/components/features/budget/EventBudgetSummary';
 import { PermissionGuard } from '@/components/ui/permission-guard';
 import { GuestsPage } from './GuestsPage';
 import { TasksPage } from './TasksPage';
@@ -70,17 +69,6 @@ import { resolveUrl } from '@/lib/utils';
 import type { EventStatus } from '@/types';
 
 // Utility functions
-const formatBudget = (amount: number | string | null | undefined): string => {
-  if (amount === null || amount === undefined) return '0 FCFA';
-  const numAmount = typeof amount === 'string' ? Number.parseFloat(amount) : amount;
-  if (Number.isNaN(numAmount)) return '0 FCFA';
-
-  if (numAmount >= 1000000) {
-    return `${(numAmount / 1000000).toFixed(1)}M FCFA`;
-  }
-  return `${numAmount.toLocaleString('fr-FR')} FCFA`;
-};
-
 const getProgressPercent = (current: number, total: number): number => {
   if (total === 0) return 0;
   return Math.round((current / total) * 100);
@@ -209,7 +197,7 @@ export function EventDetailsPage() {
 
   const queryClient = useQueryClient();
   const { data: event, isLoading, error } = useEvent(id);
-  const { data: budgetStats } = useBudgetStats(id!);
+  const { data: budgetStats, isPending: isBudgetLoading } = useBudgetStats(id!);
   const { data: guestStats } = useGuestStats(id!);
   const { mutate: deleteEvent, isPending: isDeleting } = useDeleteEvent();
   const { mutate: cancelEvent, isPending: isCancelling } = useCancelEvent();
@@ -307,32 +295,10 @@ export function EventDetailsPage() {
       ? Number.parseFloat(event.budget_spent)
       : event.budget_spent ?? 0);
 
-  const budgetEstimated =
-    typeof budgetEstimatedRaw === 'string'
-      ? Number.parseFloat(budgetEstimatedRaw)
-      : Number(budgetEstimatedRaw) || 0;
-  const budgetActual =
-    typeof budgetActualRaw === 'string'
-      ? Number.parseFloat(budgetActualRaw)
-      : Number(budgetActualRaw ?? 0) || 0;
-  const budgetPaid =
-    typeof budgetPaidRaw === 'string'
-      ? Number.parseFloat(budgetPaidRaw)
-      : Number(budgetPaidRaw || 0);
-  const budgetRemaining =
-    budgetActual > 0
-      ? Math.max(budgetActual - budgetPaid, 0)
-      : Math.max(budgetEstimated - budgetPaid, 0);
-
   const guestsProgress = guestsCapacity
     ? getProgressPercent(guestsTotal, guestsCapacity)
     : 0;
   const tasksProgress = getProgressPercent(tasksCompleted, tasksTotal);
-  const budgetProgress =
-    budgetEstimated > 0 ? getProgressPercent(budgetPaid, budgetEstimated) : 0;
-  const actualPaymentProgress =
-    budgetActual > 0 ? getProgressPercent(budgetPaid, budgetActual) : 0;
-
   const countdown = getDaysUntilEvent(event.date);
   const imageUrl = event.featured_photo?.url || event.featured_photo?.thumbnail_url;
   const subscriptionPlan = event.subscription?.plan;
@@ -559,7 +525,6 @@ export function EventDetailsPage() {
                 const visibleCards = [
                   featureAccess.guests.canAccess,
                   featureAccess.tasks.canAccess,
-                  featureAccess.budget.canAccess,
                   true, // Date stat toujours visible
                 ].filter(Boolean).length;
                 
@@ -623,47 +588,6 @@ export function EventDetailsPage() {
                 </div>
               )}
 
-              {/* Budget Stat */}
-              {featureAccess.budget.canAccess && (
-                <div className="bg-white rounded-2xl p-5 border border-[#e5e7eb] hover:shadow-lg hover:shadow-[#4F46E5]/5 transition-all">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-12 h-12 rounded-xl bg-[#F59E0B]/10 flex items-center justify-center">
-                      <PiggyBank className="w-6 h-6 text-[#F59E0B]" />
-                    </div>
-                    <span className="text-lg font-bold text-[#1a1a2e]">
-                      {formatBudget(budgetEstimated)}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium text-[#6b7280] mb-3">{BUDGET_LABELS.estimatedTotal}</p>
-                  <div className="space-y-2">
-                    <div className="h-2 rounded-full bg-[#f3f4f6] overflow-hidden">
-                      <div
-                        className={cn(
-                          "h-full transition-all",
-                          budgetProgress > 100 
-                            ? "bg-linear-to-r from-[#EF4444] to-[#F87171]" 
-                            : "bg-linear-to-r from-[#F59E0B] to-[#FBBF24]"
-                        )}
-                        style={{ width: `${Math.min(budgetProgress, 100)}%` }}
-                      />
-                    </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span
-                        className={cn(
-                          "font-medium",
-                          budgetProgress > 100 ? "text-[#EF4444]" : "text-[#F59E0B]"
-                        )}
-                      >
-                        {formatBudget(budgetPaid)} {BUDGET_LABELS.paid.toLowerCase()}
-                      </span>
-                      <span className="text-[#6b7280]">
-                        {BUDGET_LABELS.paidOfEstimated(budgetProgress)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* Event Date Stat */}
               <div className="rounded-2xl p-5 border bg-white border-[#e5e7eb] hover:shadow-lg hover:shadow-[#4F46E5]/5 transition-all">
                 <div className="flex items-center justify-between mb-3">
@@ -690,6 +614,15 @@ export function EventDetailsPage() {
                 </p>
               </div>
             </div>
+
+            {featureAccess.budget.canAccess && (
+              <EventBudgetSummary
+                estimated={budgetEstimatedRaw}
+                actual={budgetActualRaw}
+                paid={budgetPaidRaw}
+                isLoading={isBudgetLoading}
+              />
+            )}
 
             {/* Details Grid */}
             <div className="grid gap-6 lg:grid-cols-3">
@@ -763,52 +696,6 @@ export function EventDetailsPage() {
                   </div>
                 )}
 
-                {/* Budget Breakdown */}
-                {featureAccess.budget.canAccess && budgetActual > 0 && (
-                  <div className="bg-white rounded-2xl border border-[#e5e7eb] overflow-hidden">
-                    <div className="px-6 py-4 border-b border-[#f3f4f6] bg-[#f9fafb]">
-                      <h3 className="font-semibold text-[#1a1a2e]">{BUDGET_LABELS.overviewTitle}</h3>
-                    </div>
-                    <div className="p-6">
-                      <div className="grid grid-cols-3 gap-4 mb-4">
-                        <div className="text-center">
-                          <p className="text-xs text-[#6b7280] mb-1">{BUDGET_LABELS.actualTotal}</p>
-                          <p className="text-lg font-bold text-[#1a1a2e]">
-                            {formatBudget(budgetActual)}
-                          </p>
-                        </div>
-                        <div className="text-center">
-                          <p className="text-xs text-[#6b7280] mb-1">{BUDGET_LABELS.paid}</p>
-                          <p className={cn("text-lg font-bold", budgetProgress > 100 ? "text-[#EF4444]" : "text-[#F59E0B]")}>
-                            {formatBudget(budgetPaid)}
-                          </p>
-                        </div>
-                        <div className="text-center">
-                          <p className="text-xs text-[#6b7280] mb-1">{BUDGET_LABELS.remainingToPay}</p>
-                          <p className={cn("text-lg font-bold", budgetRemaining < 0 ? "text-[#EF4444]" : "text-[#10B981]")}>
-                            {formatBudget(budgetRemaining)}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="h-3 rounded-full bg-[#f3f4f6] overflow-hidden">
-                        <div
-                          className={cn(
-                            "h-full transition-all",
-                            actualPaymentProgress > 100 
-                              ? "bg-linear-to-r from-[#EF4444] to-[#F87171]" 
-                              : actualPaymentProgress > 80 
-                                ? "bg-linear-to-r from-[#F59E0B] to-[#FBBF24]"
-                                : "bg-linear-to-r from-[#10B981] to-[#34D399]"
-                          )}
-                          style={{ width: `${Math.min(actualPaymentProgress, 100)}%` }}
-                        />
-                      </div>
-                      <p className="text-center text-sm text-[#6b7280] mt-2">
-                        {BUDGET_LABELS.paidOfActual(actualPaymentProgress)}
-                      </p>
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* Right Column - Quick Info */}
