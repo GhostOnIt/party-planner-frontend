@@ -6,6 +6,7 @@ import logo from '@/assets/logo.png';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { OtpInput } from '@/components/ui/otp-input';
+import { OTP_LENGTH } from '@/lib/otp';
 import { useVerifyOtp, useResendOtp } from '@/hooks/useOtp';
 import { getApiErrorMessage } from '@/api/client';
 import { AuthPromoPanel } from '@/components/auth/AuthPromoPanel';
@@ -60,7 +61,6 @@ const channelLabels: Record<OtpChannel, string> = {
   whatsapp: 'votre numero via WhatsApp',
 };
 
-const OTP_LENGTH = 4;
 
 export function VerifyOtpPage() {
   const { t } = useTranslation();
@@ -282,7 +282,7 @@ export function VerifyOtpPage() {
                 autoFocus
               />
               <p className="text-center text-sm text-muted-foreground">
-                Entrez le code a 4 chiffres
+                Entrez les 6 caractères du code (lettres et chiffres)
               </p>
             </div>
 

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { OtpInput } from '@/components/ui/otp-input';
+import { OTP_LENGTH } from '@/lib/otp';
 import { useVerifyOtp, useResendOtp } from '@/hooks/useOtp';
 import { getApiErrorMessage } from '@/api/client';
 import { Seo } from '@/components/seo';
@@ -69,13 +70,13 @@ export function OtpPage() {
 
   // Auto-submit when code is complete
   useEffect(() => {
-    if (code.length === 6 && state) {
+    if (code.length === OTP_LENGTH && state) {
       handleVerify();
     }
   }, [code]);
 
   const handleVerify = () => {
-    if (!state || code.length !== 6) return;
+    if (!state || code.length !== OTP_LENGTH) return;
 
     verifyOtp.mutate(
       {
@@ -196,21 +197,21 @@ export function OtpPage() {
             <OtpInput
               value={code}
               onChange={setCode}
-              length={6}
+              length={OTP_LENGTH}
               disabled={verifyOtp.isPending}
               error={!!verifyOtp.error}
               autoFocus
             />
 
             <p className="text-center text-sm text-muted-foreground">
-              Entrez le code a 6 chiffres
+              Entrez les 6 caractères du code (lettres et chiffres)
             </p>
           </div>
 
           <Button
             onClick={handleVerify}
             className="w-full"
-            disabled={code.length !== 6 || verifyOtp.isPending}
+            disabled={code.length !== OTP_LENGTH || verifyOtp.isPending}
           >
             {verifyOtp.isPending ? 'Verification...' : 'Verifier le code'}
           </Button>
