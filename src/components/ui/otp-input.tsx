@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
+import { normalizeOtp, OTP_LENGTH } from '@/lib/otp';
 
 interface OtpInputProps {
   value: string;
@@ -13,7 +14,7 @@ interface OtpInputProps {
 export function OtpInput({
   value,
   onChange,
-  length = 6,
+  length = OTP_LENGTH,
   disabled = false,
   error = false,
   autoFocus = true,
@@ -33,8 +34,8 @@ export function OtpInput({
   };
 
   const handleChange = (index: number, digit: string) => {
-    // Only allow single digit
-    const cleanDigit = digit.replace(/\D/g, '').slice(-1);
+    // Keep ASCII letters/digits only, normalized to uppercase.
+    const cleanDigit = normalizeOtp(digit).slice(-1);
 
     // Build new value
     const newDigits = [...digits];
@@ -79,7 +80,7 @@ export function OtpInput({
 
   const handlePaste = (e: React.ClipboardEvent) => {
     e.preventDefault();
-    const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, length);
+    const pastedData = normalizeOtp(e.clipboardData.getData('text')).slice(0, length);
     onChange(pastedData);
 
     // Focus the input after the last pasted digit
@@ -92,13 +93,16 @@ export function OtpInput({
   };
 
   return (
-    <div className="flex gap-2 justify-center">
+    <div className="flex gap-1.5 sm:gap-2 justify-center">
       {digits.map((digit, index) => (
         <input
           key={index}
           ref={(el) => (inputRefs.current[index] = el)}
           type="text"
-          inputMode="numeric"
+          inputMode="text"
+          autoComplete={index === 0 ? 'one-time-code' : 'off'}
+          autoCapitalize="characters"
+          spellCheck={false}
           maxLength={1}
           value={digit}
           onChange={(e) => handleChange(index, e.target.value)}
@@ -107,9 +111,9 @@ export function OtpInput({
           onFocus={handleFocus}
           disabled={disabled}
           autoFocus={autoFocus && index === 0}
-          aria-label={`Digit ${index + 1} of ${length}`}
+          aria-label={`Caractère ${index + 1} sur ${length}`}
           className={cn(
-            'w-12 h-14 text-center text-2xl font-semibold rounded-lg border-2 transition-all duration-200',
+            'w-10 h-12 sm:w-12 sm:h-14 min-w-0 text-center text-2xl font-semibold rounded-lg border-2 transition-all duration-200',
             'focus:outline-none focus:ring-2 focus:ring-offset-2',
             disabled && 'bg-muted cursor-not-allowed opacity-50',
             error
