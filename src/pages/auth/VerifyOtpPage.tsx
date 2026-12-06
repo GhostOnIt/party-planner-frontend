@@ -7,53 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { OtpInput } from '@/components/ui/otp-input';
 import { OTP_LENGTH } from '@/lib/otp';
+import { saveOtpStateToStorage, loadOtpStateFromStorage, clearOtpStateFromStorage, type VerifyOtpLocationState } from '@/lib/otpNavigation';
 import { useVerifyOtp, useResendOtp } from '@/hooks/useOtp';
 import { getApiErrorMessage } from '@/api/client';
 import { AuthPromoPanel } from '@/components/auth/AuthPromoPanel';
 import { Seo } from '@/components/seo';
 import { useTranslation } from 'react-i18next';
 import type { OtpChannel } from '@/types';
-
-const VERIFY_OTP_STATE_KEY = 'verify_otp_state';
-
-interface VerifyOtpLocationState {
-  identifier: string;
-  type: 'login';
-  channel: OtpChannel;
-  otp_id: string | number;
-  redirect?: string;
-  remember_me?: boolean;
-}
-
-function saveOtpStateToStorage(state: VerifyOtpLocationState): void {
-  try {
-    sessionStorage.setItem(VERIFY_OTP_STATE_KEY, JSON.stringify(state));
-  } catch {
-    // ignore
-  }
-}
-
-function loadOtpStateFromStorage(): VerifyOtpLocationState | null {
-  try {
-    const raw = sessionStorage.getItem(VERIFY_OTP_STATE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as VerifyOtpLocationState;
-    if (parsed?.identifier && parsed?.type === 'login' && parsed?.channel && parsed?.otp_id != null) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function clearOtpStateFromStorage(): void {
-  try {
-    sessionStorage.removeItem(VERIFY_OTP_STATE_KEY);
-  } catch {
-    // ignore
-  }
-}
 
 const channelLabels: Record<OtpChannel, string> = {
   email: 'votre adresse email',

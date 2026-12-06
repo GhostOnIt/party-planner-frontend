@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import api from '@/api/client';
 import { useAuthStore } from '@/stores/authStore';
 import { resolveRedirectAfterLogin } from '@/lib/authRedirect';
-import type { AuthResponse, OtpRequiredResponse } from '@/types';
+import { openLatestOtpPage, type VerifyOtpLocationState } from '@/lib/otpNavigation';
+import type { AuthResponse, OtpRequiredResponse, OtpChannel } from '@/types';
 
 interface UseAuthMutationOptions {
   endpoint: string;
@@ -34,17 +35,18 @@ export function useAuthMutation<TData>({ endpoint, includeRememberMe = false }: 
 
       if ('requires_otp' in data && data.requires_otp) {
         const otpData = data as OtpRequiredResponse;
-        navigate('/verify-otp', {
-          replace: true,
-          state: {
+        const otpState: VerifyOtpLocationState = {
             identifier: otpData.identifier,
             type: 'login' as const,
-            channel: otpData.channel,
+            channel: otpData.channel as OtpChannel,
             otp_id: otpData.otp_id,
             redirect: initialRedirectTo,
             ...(includeRememberMe && { remember_me: otpData.remember_me ?? false }),
-          },
-        });
+        };
+        if (!openLatestOtpPage(otpState)) {
+          // Keep the flow usable if browser session storage is blocked.
+          navigate('/verify-otp', { replace: true, state: otpState });
+        }
         return;
       }
 
