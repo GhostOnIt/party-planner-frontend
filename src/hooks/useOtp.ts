@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { publicApi } from '@/api/client';
 import { useAuthStore } from '@/stores/authStore';
+import { loadOtpStateFromStorage, clearOtpStateFromStorage } from '@/lib/otpNavigation';
 import type {
   OtpSendRequest,
   OtpSendResponse,
@@ -41,11 +42,12 @@ export function useVerifyOtp() {
       // If login OTP, set auth and navigate (use redirect from state when present)
       if (data.user && data.token) {
         setAuth(data.user, data.token);
-        const state = location.state as { redirect?: string } | null;
+        const state = (location.state as { redirect?: string } | null) ?? loadOtpStateFromStorage();
         const fallbackRedirect = data.user.role === 'admin' ? '/admin' : '/dashboard';
         const redirectTo = state?.redirect && state.redirect !== '/dashboard'
           ? state.redirect
           : fallbackRedirect;
+        clearOtpStateFromStorage();
         navigate(redirectTo, { replace: true });
       }
     },
