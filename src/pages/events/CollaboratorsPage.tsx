@@ -239,7 +239,7 @@ export function CollaboratorsPage({ eventId: propEventId }: CollaboratorsPagePro
       {/* Header Card */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Users className="h-5 w-5" />
@@ -258,7 +258,7 @@ export function CollaboratorsPage({ eventId: propEventId }: CollaboratorsPagePro
           </div>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center gap-6 text-sm">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             <div>
               <span className="font-medium">{collaborators.length}</span>
               <span className="ml-1 text-muted-foreground">collaborateur(s)</span>
@@ -327,7 +327,7 @@ export function CollaboratorsPage({ eventId: propEventId }: CollaboratorsPagePro
             {pendingInvitations.map((invitation) => (
               <div
                 key={invitation.invitation_id}
-                className="flex items-center justify-between gap-4 rounded-lg border p-4"
+                className="flex flex-wrap items-center justify-between gap-3 gap-4 rounded-lg border p-4"
               >
                 <div>
                   <p className="font-medium">{invitation.email}</p>

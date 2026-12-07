@@ -455,7 +455,7 @@ export function EventForm({
               variant="outline"
               onClick={() => setShowPhotoUploader(true)}
               disabled={isSubmitting}
-              className="gap-2"
+              className="h-auto min-h-11 max-w-full gap-2 whitespace-normal py-2"
             >
               <Image className="h-4 w-4" />
               Ajouter une photo de couverture
