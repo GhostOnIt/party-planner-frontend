@@ -287,14 +287,14 @@ export function PhotosPage({ eventId: propEventId }: PhotosPageProps) {
   return (
     <div className="space-y-6">
       {/* Actions Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
         <PhotoFilters
           filters={filters}
           onFiltersChange={setFilters}
           canModerate={photosPermissions.canModerate}
         />
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {selectionMode && (
             <>
               <span className="text-sm text-muted-foreground">
