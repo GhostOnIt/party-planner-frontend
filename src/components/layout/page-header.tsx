@@ -26,7 +26,7 @@ export function PageHeader({
     <div className={cn('mb-6', className)}>
       {/* Breadcrumbs */}
       {breadcrumbs && breadcrumbs.length > 0 && (
-        <nav className="mb-2 flex items-center gap-1 text-sm text-muted-foreground">
+        <nav className="mb-2 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
           {breadcrumbs.map((item, index) => (
             <span key={index} className="flex items-center gap-1">
               {index > 0 && <ChevronRight className="h-4 w-4" />}
@@ -53,7 +53,7 @@ export function PageHeader({
             <p className="mt-1 text-muted-foreground">{description}</p>
           )}
         </div>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        {actions && <div className="flex min-w-0 flex-wrap items-center gap-2">{actions}</div>}
       </div>
     </div>
   );

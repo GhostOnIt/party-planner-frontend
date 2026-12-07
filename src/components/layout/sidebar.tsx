@@ -34,6 +34,8 @@ import {
 } from '@/components/ui/alert-dialog';
 
 interface SidebarProps {
+  className?: string;
+  onNavigate?: () => void;
   isAdmin?: boolean;
   onLogout: () => void;
 }
@@ -68,7 +70,7 @@ const adminNavItems: NavItem[] = [
   { to: '/admin/activity-logs', icon: Activity, labelKey: 'nav.adminActivityLogs' },
 ];
 
-export function Sidebar({ isAdmin = false, onLogout }: SidebarProps) {
+export function Sidebar({ isAdmin = false, onLogout, className, onNavigate }: SidebarProps) {
   const { t } = useTranslation();
   const location = useLocation();
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
@@ -96,21 +98,22 @@ export function Sidebar({ isAdmin = false, onLogout }: SidebarProps) {
   }, [location.pathname, isInAdminSection]);
   
   return (
-    <aside className="fixed left-0 top-0 h-screen w-[250px] bg-white border-r border-[#e5e7eb] flex flex-col">
+    <aside className={cn("fixed left-0 top-0 h-dvh w-[250px] bg-white border-r border-[#e5e7eb] flex flex-col", className)}>
       {/* Logo */}
       <div className="p-4 flex items-center gap-2 border-b">
-        <NavLink to="/dashboard" className="flex items-center gap-2">
+        <NavLink onClick={onNavigate} to="/dashboard" className="flex items-center gap-2">
           <img src={logo} alt={t('app.name')} className="h-8 w-8 object-contain" />
           <span className="font-semibold text-[#1a1a2e] text-lg">{t('app.name')}</span>
         </NavLink>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-2 overflow-y-auto">
+      <nav className="min-h-0 flex-1 px-3 py-2 overflow-y-auto">
         <div className="space-y-1">
           {mainNavItems.map((item) => (
             <NavLink
               key={item.to}
+              onClick={onNavigate}
               to={item.to}
               className={({ isActive }) => {
                 // Si on est dans la section admin ou qu'on vient de la section admin, ne pas activer les onglets de la section principale
@@ -144,7 +147,8 @@ export function Sidebar({ isAdmin = false, onLogout }: SidebarProps) {
               {adminNavItems.map((item) => (
                 <NavLink
                   key={item.to}
-                  to={item.to}
+                  onClick={onNavigate}
+              to={item.to}
                   end={item.end}
                   className={({ isActive }) => {
                     // Pour les routes admin, vérifier si on est dans la section admin
@@ -176,7 +180,7 @@ export function Sidebar({ isAdmin = false, onLogout }: SidebarProps) {
       {/* Bottom section */}
       <div className="px-3 py-4 space-y-2 shrink-0">
         <NavLink
-          to="/settings"
+          onClick={onNavigate} to="/settings"
           className={({ isActive }) =>
             cn(
               "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors",

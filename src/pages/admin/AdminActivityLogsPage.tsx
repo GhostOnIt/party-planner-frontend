@@ -345,7 +345,7 @@ export function AdminActivityLogsPage() {
 
       {/* Tabs + Content */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList aria-label="Catégories du journal" className="w-full">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             return (

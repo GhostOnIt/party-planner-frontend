@@ -138,7 +138,7 @@ export function EventsListPage() {
         <EventStatsCards events={allEventsForStats} />
       ) : !isLoading ? (
         // Afficher un skeleton pendant le chargement initial des stats
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="bg-white rounded-xl p-4 border border-[#e5e7eb]">
               <Skeleton className="h-16 w-full" />

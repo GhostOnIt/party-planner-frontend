@@ -284,7 +284,7 @@ export function AdminQuoteRequestsPage() {
 
       {/* Detail Sheet (desktop) */}
       <Sheet open={isDetailOpen && !isMobile} onOpenChange={setIsDetailOpen}>
-        <SheetContent side="right" className="w-[560px] overflow-y-auto sm:max-w-none">
+        <SheetContent side="right" className="w-full overflow-y-auto sm:w-[560px]">
           <SheetHeader>
             <SheetTitle>Détail demande</SheetTitle>
             <div className="mt-2 flex items-center gap-2">

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import { useSearch } from "@/hooks/useSearch"
 
-export function SearchBar() {
+export function SearchBar({ expanded = false, onNavigate }: { expanded?: boolean; onNavigate?: () => void } = {}) {
   const [searchFocused, setSearchFocused] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
   const [showResults, setShowResults] = useState(false)
@@ -33,12 +33,14 @@ export function SearchBar() {
     navigate(`/events/${eventId}`)
     setShowResults(false)
     setSearchQuery("")
+    onNavigate?.()
   }
 
   const handleGuestClick = (eventId: number) => {
     navigate(`/events/${eventId}?tab=guests`)
     setShowResults(false)
     setSearchQuery("")
+    onNavigate?.()
   }
 
   const events = searchResults?.events || []
@@ -46,7 +48,7 @@ export function SearchBar() {
   const hasResults = events.length > 0 || guests.length > 0
 
   return (
-    <div className="w-full min-w-[200px] max-w-md relative" ref={searchRef}>
+    <div className="relative w-full min-w-0 max-w-md" ref={searchRef}>
       <div
         className={cn(
           "flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all duration-200",
@@ -57,9 +59,10 @@ export function SearchBar() {
       >
         <Search className={cn("w-4 h-4 transition-colors", searchFocused ? "text-[#4F46E5]" : "text-[#9ca3af]")} />
         <input
-          type="text"
+          type="search"
+          aria-label="Rechercher événements et invités"
           placeholder="Rechercher événements, invités..."
-          className="flex-1 bg-transparent text-sm text-[#1a1a2e] placeholder:text-[#9ca3af] outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-[#1a1a2e] placeholder:text-[#9ca3af] outline-none"
           value={searchQuery}
           onChange={(e) => handleSearchChange(e.target.value)}
           onFocus={() => {
@@ -75,11 +78,12 @@ export function SearchBar() {
         />
         {searchQuery && (
           <button
+            aria-label="Effacer la recherche"
+            className="flex h-8 w-8 shrink-0 items-center justify-center text-[#9ca3af] hover:text-[#6b7280]"
             onClick={() => {
               setSearchQuery("")
               setShowResults(false)
             }}
-            className="text-[#9ca3af] hover:text-[#6b7280]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -89,7 +93,7 @@ export function SearchBar() {
 
       {/* Search Results Dropdown */}
       {showResults && searchQuery.length >= 2 && (
-        <div className="absolute top-full mt-2 w-full bg-white rounded-2xl shadow-xl border border-[#e5e7eb] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200 max-h-96 overflow-y-auto">
+        <div className={cn("mt-2 w-full bg-white rounded-2xl shadow-xl border border-[#e5e7eb] z-50 max-h-96 overflow-y-auto", expanded ? "relative" : "absolute top-full")}>
           {isLoading ? (
             <div className="p-8 text-center">
               <p className="text-sm text-[#9ca3af]">Recherche en cours...</p>
