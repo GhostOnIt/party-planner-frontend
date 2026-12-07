@@ -21,6 +21,7 @@ describe('Dedicated mobile search', () => {
     expect(input).toHaveValue('');
     fireEvent.keyDown(input, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: 'Rechercher événements et invités' })).toHaveFocus();
   });
 
   it('navigates to a search result and closes the search dialog', async () => {
