@@ -510,7 +510,7 @@ export function EventDetailsPage() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-6 py-6">
         <Tabs value={activeTab || 'overview'} onValueChange={handleTabChange} className="space-y-6">
-          <TabsList className="bg-white border border-[#e5e7eb] p-1 rounded-xl">
+          <TabsList aria-label="Sections de l’événement" className="bg-white border border-[#e5e7eb] p-1 rounded-xl">
             <TabsTrigger value="overview" className="gap-2 rounded-lg data-[state=active]:bg-[#4F46E5] data-[state=active]:text-white">
               <Sparkles className="h-4 w-4" />
               Vue d'ensemble

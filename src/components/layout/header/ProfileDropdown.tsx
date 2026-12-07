@@ -100,11 +100,13 @@ export function ProfileDropdown({ user, onLogout, onProfileClick, onSettingsClic
   }
 
   return (
-    <div className="relative" ref={profileRef}>
+    <div className="relative" ref={profileRef} onKeyDown={(event) => { if (event.key === "Escape") { setShowProfile(false); profileRef.current?.querySelector("button")?.focus() } }}>
       <button
+        aria-label="Menu du compte"
+        aria-expanded={showProfile}
         onClick={() => setShowProfile(!showProfile)}
         className={cn(
-          "flex items-center gap-3 p-1.5 pr-3 rounded-xl transition-all duration-200",
+          "flex min-h-11 items-center gap-2 p-1.5 sm:pr-3 rounded-xl transition-all duration-200",
           showProfile ? "bg-[#f3f4f6]" : "hover:bg-[#f3f4f6]",
         )}
       >
@@ -114,15 +116,15 @@ export function ProfileDropdown({ user, onLogout, onProfileClick, onSettingsClic
             {initials || "U"}
           </AvatarFallback>
         </Avatar>
-        <div className="hidden sm:block text-left">
-          <p className="text-sm font-medium text-[#1a1a2e]">{user.name}</p>
+        <div className="hidden min-w-0 max-w-36 sm:block text-left">
+          <p className="truncate text-sm font-medium text-[#1a1a2e]">{user.name}</p>
           <p className="text-xs text-[#9ca3af]">{isAdmin ? 'Admin' : planName}</p>
         </div>
         <ChevronDown className={cn("w-4 h-4 text-[#9ca3af] transition-transform", showProfile && "rotate-180")} />
       </button>
 
       {showProfile && (
-        <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#e5e7eb] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="fixed right-4 top-20 w-64 max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 bg-white rounded-2xl shadow-xl border border-[#e5e7eb] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-4 border-b border-[#e5e7eb] bg-gradient-to-br from-[#4F46E5]/5 to-[#7C3AED]/5">
             <div className="flex items-center gap-3">
               <Avatar className="h-12 w-12 rounded-xl overflow-hidden shrink-0">
@@ -133,7 +135,7 @@ export function ProfileDropdown({ user, onLogout, onProfileClick, onSettingsClic
               </Avatar>
               <div>
                 <p className="font-semibold text-[#1a1a2e]">{user.name}</p>
-                <p className="text-xs text-[#9ca3af]">{user.email}</p>
+                <p className="break-all text-xs text-[#9ca3af]">{user.email}</p>
               </div>
             </div>
             <div className="mt-3 flex items-center gap-2">

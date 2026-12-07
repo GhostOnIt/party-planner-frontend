@@ -127,11 +127,13 @@ export function NotificationsDropdown() {
   }
 
   return (
-    <div className="relative" ref={notifRef}>
+    <div className="relative" ref={notifRef} onKeyDown={(event) => { if (event.key === "Escape") { setShowNotifications(false); notifRef.current?.querySelector("button")?.focus() } }}>
       <button
+        aria-label="Notifications"
+        aria-expanded={showNotifications}
         onClick={() => setShowNotifications(!showNotifications)}
         className={cn(
-          "p-2.5 rounded-xl transition-all duration-200 relative",
+          "flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-200 relative",
           showNotifications
             ? "bg-[#4F46E5]/10 text-[#4F46E5]"
             : "text-[#6b7280] hover:bg-[#f3f4f6] hover:text-[#1a1a2e]",
@@ -146,7 +148,7 @@ export function NotificationsDropdown() {
       </button>
 
       {showNotifications && (
-        <div className="absolute right-0 top-full mt-2 w-96 bg-white rounded-2xl shadow-xl border border-[#e5e7eb] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="fixed inset-x-4 top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96 sm:max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-[#e5e7eb] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="p-4 border-b border-[#e5e7eb] flex items-center justify-between">
             <div>
               <h3 className="font-semibold text-[#1a1a2e]">Notifications</h3>

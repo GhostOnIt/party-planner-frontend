@@ -10,9 +10,9 @@ export function EventStatsCards({ events }: EventStatsCardsProps) {
   const stats = calculateEventStats(events);
 
   return (
-    <div className="grid grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
       <div className="bg-white rounded-xl p-4 border border-[#e5e7eb]">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#4F46E5]/10 flex items-center justify-center">
             <Calendar className="w-5 h-5 text-[#4F46E5]" />
           </div>
@@ -23,7 +23,7 @@ export function EventStatsCards({ events }: EventStatsCardsProps) {
         </div>
       </div>
       <div className="bg-white rounded-xl p-4 border border-[#e5e7eb]">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#10B981]/10 flex items-center justify-center">
             <Clock className="w-5 h-5 text-[#10B981]" />
           </div>
@@ -36,7 +36,7 @@ export function EventStatsCards({ events }: EventStatsCardsProps) {
         </div>
       </div>
       <div className="bg-white rounded-xl p-4 border border-[#e5e7eb]">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center">
             <Users className="w-5 h-5 text-[#F59E0B]" />
           </div>
@@ -49,7 +49,7 @@ export function EventStatsCards({ events }: EventStatsCardsProps) {
         </div>
       </div>
       <div className="bg-white rounded-xl p-4 border border-[#e5e7eb]">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <div className="w-10 h-10 rounded-lg bg-[#E91E8C]/10 flex items-center justify-center">
             <Calendar className="w-5 h-5 text-[#E91E8C]" />
           </div>

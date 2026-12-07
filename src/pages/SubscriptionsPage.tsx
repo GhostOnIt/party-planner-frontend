@@ -187,7 +187,7 @@ export function SubscriptionsPage() {
       />
 
       <Tabs defaultValue={defaultTab}>
-        <TabsList>
+        <TabsList aria-label="Abonnements, paiements et demandes">
           <TabsTrigger value="subscriptions">
             <Crown className="mr-2 h-4 w-4" />
             Abonnements ({subscriptions.length})
