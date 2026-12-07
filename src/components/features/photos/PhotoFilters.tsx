@@ -25,7 +25,7 @@ export function PhotoFilters({ filters, onFiltersChange, canModerate = false }: 
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center w-full max-w-3xl">
+    <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center w-full max-w-3xl">
       <div className="relative flex-1 min-w-0">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input

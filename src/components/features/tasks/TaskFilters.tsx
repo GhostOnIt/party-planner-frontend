@@ -65,7 +65,7 @@ export function TaskFilters({ filters, onFiltersChange, collaborators = [] }: Ta
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
       <div className="flex-1">
         <SearchInput
           value={filters.search || ''}

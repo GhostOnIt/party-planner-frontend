@@ -771,10 +771,10 @@ export function GuestsPage({ eventId: propEventId }: GuestsPageProps) {
       </PermissionGuard>
 
       {/* Actions Bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
         <GuestFilters filters={filters} onFiltersChange={setFilters} />
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <PermissionGuard eventId={eventId!} permissions={['guests.checkin']}>
             <Button
               type="button"

@@ -386,9 +386,9 @@ export function EventDetailsPage() {
       </div>
 
       {/* Actions Bar */}
-      <div className="bg-white border-b border-[#e5e7eb] sticky top-0 z-10">
+      <div className="bg-white border-b border-[#e5e7eb] sticky top-16 z-10">
         <div className="max-w-7xl mx-auto px-6 py-3">
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-start gap-2 sm:justify-end">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
