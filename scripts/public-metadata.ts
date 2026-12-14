@@ -37,6 +37,7 @@ export function publicMetadata(): Plugin {
   };
   return {
     name: 'party-planner-public-metadata',
+    apply: 'build',
     configResolved(config) {
       root = config.root; out = path.resolve(root, config.build.outDir);
       const env = loadEnv(config.mode, root, 'VITE_');
