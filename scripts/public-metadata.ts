@@ -56,7 +56,8 @@ export function publicMetadata(): Plugin {
       }
       writeFileSync(path.join(out, '404.html'), render(html, '/', true));
       writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${noindex ? '' : Object.keys(pages).map(route => `<url><loc>${escape(site + route)}</loc></url>`).join('')}</urlset>`);
-      if (noindex) writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+      writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' :
+        'User-agent: *\nAllow: /\n' + ['dashboard','events','invitations','notifications','subscriptions','subscribe','profile','settings','admin','check-in','invite','event-created-for-you','invitation','upload-photo','offers','otp','verify-otp','send-otp','reset-password','reset-password-otp'].map(route => `Disallow: /${route}\n`).join('') + `Sitemap: ${site}/sitemap.xml\n`);
     },
   };
 }

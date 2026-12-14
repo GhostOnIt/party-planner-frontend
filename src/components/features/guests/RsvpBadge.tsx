@@ -10,7 +10,7 @@ const rsvpConfig: Record<RsvpStatus, { label: string; className: string }> = {
   },
   accepted: {
     label: 'Confirmé',
-    className: 'bg-emerald-600 text-white   dark:bg-emerald-600 dark:text-white',
+    className: 'bg-emerald-700 text-white   dark:bg-emerald-700 dark:text-white',
   },
   declined: {
     label: 'Décliné',
@@ -18,7 +18,7 @@ const rsvpConfig: Record<RsvpStatus, { label: string; className: string }> = {
   },
   maybe: {
     label: 'Peut-être',
-    className: 'bg-amber-500 text-white   dark:bg-amber-500 dark:text-white',
+    className: 'bg-amber-500 text-amber-950   dark:bg-amber-500 dark:text-amber-950',
   },
 };
 
@@ -33,7 +33,9 @@ export function RsvpBadge({ status, className, size = 'default' }: RsvpBadgeProp
 
   return (
     <Badge
+      variant="outline"
       className={cn(
+        'border-transparent shadow cursor-default transition-none',
         config.className,
         size === 'sm' && 'text-[10px] px-2 py-0',
         className
