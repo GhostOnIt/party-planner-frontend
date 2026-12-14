@@ -3,6 +3,7 @@
  * GA4 se configure en général dans l’interface GTM (balise GA4 + déclencheurs).
  */
 
+import { readConsent, isPublicAnalyticsPath } from './consent';
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
@@ -18,6 +19,7 @@ function isValidGtmId(id: string): boolean {
 /** Initialise GTM (script + noscript). À appeler une seule fois au démarrage. */
 export function initGoogleTagManager(containerId: string | undefined): void {
   if (typeof document === 'undefined') return;
+  if (readConsent() !== 'accepted' || !isPublicAnalyticsPath(window.location.pathname) || window.location.search || window.location.hash) return;
   const id = containerId?.trim();
   if (!id || !isValidGtmId(id)) {
     if (import.meta.env.DEV && id) {
@@ -63,10 +65,10 @@ export function isGtmEnabled(): boolean {
  * Envoie une vue de page pour les navigations client (React Router).
  * Le premier chargement est déjà couvert par le conteneur GTM ; on n’envoie qu’ensuite.
  */
-export function pushGtmSpaPageView(pathname: string, search: string): void {
-  if (!isGtmEnabled()) return;
+export function pushGtmSpaPageView(pathname: string): void {
+  if (!isGtmEnabled() || readConsent() !== 'accepted' || !isPublicAnalyticsPath(pathname)) return;
   window.dataLayer = window.dataLayer || [];
-  const pagePath = pathname + search;
+  const pagePath = pathname;
   const pageLocation =
     typeof window !== 'undefined' ? `${window.location.origin}${pagePath}` : pagePath;
 

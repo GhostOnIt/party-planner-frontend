@@ -2,39 +2,48 @@
   "buildCommand": "pnpm build",
   "installCommand": "pnpm install --frozen-lockfile",
   "framework": "vite",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/login",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
-      ]
+      "src": "/.*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN"
+      },
+      "continue": true
     },
     {
-      "source": "/verify-otp",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
-      ]
+      "src": "/plans/?",
+      "dest": "/plans/index.html"
     },
     {
-      "source": "/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
-        }
-      ]
+      "src": "/legal/terms/?",
+      "dest": "/legal/terms/index.html"
+    },
+    {
+      "src": "/legal/privacy/?",
+      "dest": "/legal/privacy/index.html"
+    },
+    {
+      "src": "/legal/mentions/?",
+      "dest": "/legal/mentions/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(?:login|register|forgot-password|reset-password|otp|verify-otp|send-otp|reset-password-otp|dashboard|events(?:/[^/]+(?:/edit)?)?|events/(?:duplicate)/[^/]+|invitations|notifications|subscriptions|profile|settings|subscribe/[^/]+|check-in/[^/]+|invite/[^/]+|event-created-for-you/[^/]+|invitation/[^/]+|upload-photo/[^/]+/[^/]+|offers/[^/]+|admin(?:/(?:users|events|guests|payments|subscriptions|plans|templates|activity-logs|communication|quote-requests|settings/quote-stages)(?:/[^/]+)?)?)/?",
+      "dest": "/index.html",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0"
+      }
+    },
+    {
+      "src": "/.*",
+      "dest": "/404.html",
+      "status": 404,
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
     }
   ]
 }

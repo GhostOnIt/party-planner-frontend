@@ -138,7 +138,7 @@ export function PhotoLightbox({
       <ClickableDiv className="flex h-full w-full items-center justify-center p-16" onClick={onClose}>
         <img
           src={resolveUrl(currentPhoto.url)}
-          alt={currentPhoto.caption || currentPhoto.original_name}
+          alt={currentPhoto.caption?.trim() || 'Photo de l’événement'}
           className="max-h-full max-w-full object-contain"
           onClick={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}

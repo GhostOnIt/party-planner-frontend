@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 
 const FALLBACK_SITE_URL = 'https://www.party-planner.cg';
-const DEFAULT_OG_IMAGE = '/logo.png';
+const DEFAULT_OG_IMAGE = '/social-preview.png';
 
 function getSiteUrl(): string {
   const fromEnv = import.meta.env.VITE_SITE_URL?.trim();
@@ -56,7 +56,7 @@ export function Seo({
   const finalDescription = description ?? defaultDescription;
   const finalCanonical = toAbsoluteUrl(canonicalPath ?? location.pathname);
   const finalImage = toAbsoluteUrl(image ?? DEFAULT_OG_IMAGE);
-  const robotsContent = noindex ? 'noindex,nofollow' : 'index,follow';
+  const robotsContent = noindex || import.meta.env.VITE_NOINDEX !== 'false' ? 'noindex,nofollow' : 'index,follow';
 
   return (
     <Helmet htmlAttributes={{ lang: htmlLang }}>

@@ -25,9 +25,13 @@ COPY . .
 ARG VITE_API_URL
 ARG VITE_SITE_URL
 ARG VITE_PAYMENT_ENV=sandbox
+ARG VITE_NOINDEX=true
+ARG VITE_GTM_CONTAINER_ID
 ENV VITE_API_URL=$VITE_API_URL \
     VITE_SITE_URL=$VITE_SITE_URL \
-    VITE_PAYMENT_ENV=$VITE_PAYMENT_ENV
+    VITE_PAYMENT_ENV=$VITE_PAYMENT_ENV \
+    VITE_NOINDEX=$VITE_NOINDEX \
+    VITE_GTM_CONTAINER_ID=$VITE_GTM_CONTAINER_ID
 RUN test -n "$VITE_API_URL"
 RUN pnpm build
 
@@ -50,49 +54,7 @@ COPY --from=builder --chown=jeffrey:jeffrey /app/dist /usr/share/nginx/html
 
 # Créer un fichier de configuration nginx optimisé pour SPA
 # (port 8080 car nginx tourne en non-root et ne peut pas binder < 1024)
-RUN echo 'server { \
-    listen 8080; \
-    server_name _; \
-    root /usr/share/nginx/html; \
-    index index.html; \
-    client_max_body_size 210m; \
-    client_body_timeout 180s; \
-    \
-    # Compression gzip \
-    gzip on; \
-    gzip_vary on; \
-    gzip_min_length 1024; \
-    gzip_types text/plain text/css text/xml text/javascript application/x-javascript application/xml+rss application/json application/javascript; \
-    \
-    # Cache des assets statiques \
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2|ttf|eot)$ { \
-        expires 1y; \
-        add_header Cache-Control "public, immutable"; \
-    } \
-    \
-    # Gestion des routes SPA (fallback vers index.html) \
-    location /api/ { \
-        proxy_read_timeout 180s; \
-        proxy_send_timeout 180s; \
-        proxy_pass https://staging-backend-staging-9ae6d257.up.railway.app; \
-        proxy_ssl_server_name on; \
-        proxy_set_header Host staging-backend-staging-9ae6d257.up.railway.app; \
-        proxy_set_header X-Forwarded-Proto https; \
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; \
-    } \
-    location / { \
-        try_files $uri $uri/ /index.html; \
-    } \
-    \
-    # Sécurité - masquer la version nginx \
-    server_tokens off; \
-    \
-    # Headers de sécurité \
-    add_header X-Frame-Options "SAMEORIGIN" always; \
-    add_header X-Content-Type-Options "nosniff" always; \
-    add_header X-Robots-Tag "noindex, nofollow" always; \
-    add_header X-XSS-Protection "1; mode=block" always; \
-}' > /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Configuration nginx pour tourner en non-root :
 #  - PID file dans /tmp (jeffrey a les droits)

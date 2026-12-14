@@ -57,6 +57,8 @@ export function EventCard({
         <div className="relative aspect-[16/9] bg-muted">
           {imageUrl && !imageError ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={resolveUrl(imageUrl)}
               alt={event.title}
               className="h-full w-full object-cover"

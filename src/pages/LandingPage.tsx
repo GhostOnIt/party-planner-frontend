@@ -388,6 +388,9 @@ export function LandingPage() {
               </p>
               <ul className="space-y-2 text-sm">
                 <li>
+                  <Link to="/legal/mentions" className="text-muted-foreground hover:text-primary transition-colors">Mentions légales</Link>
+                </li>
+                <li>
                   <Link to="/legal/terms" className="text-muted-foreground hover:text-primary transition-colors">
                     {t('landing.footer.links.terms')}
                   </Link>

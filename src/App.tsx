@@ -12,6 +12,7 @@ import { AuthLayout } from '@/layouts/AuthLayout';
 // Auth components (chargés immédiatement)
 import { PrivateRoute, PublicRoute, AdminRoute, SessionGuard } from '@/components/auth';
 import { GtmRouteListener } from '@/components/analytics/GtmRouteListener';
+import { CookiePreferences } from '@/components/CookiePreferences';
 
 // Lazy loading des pages pour améliorer les performances
 // Auth pages
@@ -52,6 +53,7 @@ const PublicPhotoUploadPage = lazy(() => import('@/pages/public').then(m => ({ d
 
 // Legal pages
 const LegalPage = lazy(() => import('@/pages/legal').then(m => ({ default: m.LegalPage })));
+const MentionsPage = lazy(() => import('@/pages/legal/MentionsPage').then(m => ({ default: m.MentionsPage })));
 
 // Landing page (marketing)
 const LandingPage = lazy(() => import('@/pages/LandingPage'));
@@ -109,6 +111,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <GtmRouteListener />
+        <CookiePreferences />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route element={<SessionGuard />}>
@@ -173,6 +176,7 @@ function App() {
 
             {/* Legal pages (public, no auth required) */}
             <Route path="/legal/:slug" element={<LegalPage />} />
+            <Route path="/legal/mentions" element={<MentionsPage />} />
 
             {/* Collaboration invitation by token (redirects to login if not auth or wrong account) */}
             <Route path="/invite/:token" element={<InviteByTokenPage />} />
