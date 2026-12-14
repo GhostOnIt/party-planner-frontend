@@ -99,11 +99,11 @@ export function LandingPage() {
 
       {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2">
               <img src={logo} alt="Party Planner" className="h-9 w-9" />
-              <span className="text-lg font-bold">Party Planner</span>
+              <span className="hidden text-lg font-bold sm:inline">Party Planner</span>
             </Link>
             <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
               <a href="#features" className="hover:text-foreground transition-colors">
@@ -387,6 +387,9 @@ export function LandingPage() {
                 {t('landing.footer.links.legal')}
               </p>
               <ul className="space-y-2 text-sm">
+                <li>
+                  <Link to="/legal/mentions" className="text-muted-foreground hover:text-primary transition-colors">Mentions légales</Link>
+                </li>
                 <li>
                   <Link to="/legal/terms" className="text-muted-foreground hover:text-primary transition-colors">
                     {t('landing.footer.links.terms')}

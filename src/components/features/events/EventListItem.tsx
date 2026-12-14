@@ -77,6 +77,8 @@ export function EventListItem({
           <div className="w-12 h-12 rounded-lg bg-[#f3f4f6] overflow-hidden flex-shrink-0">
             {event.image ? (
               <img
+              loading="lazy"
+              decoding="async"
                 src={event.image}
                 alt={event.name}
                 className="w-full h-full object-cover"

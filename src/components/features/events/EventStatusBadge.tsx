@@ -11,11 +11,11 @@ const statusConfig: Record<EventStatus, { label: string; className: string }> = 
   },
   ongoing: {
     label: 'En cours',
-    className: '!bg-amber-600 hover:!bg-amber-600 !text-white dark:!bg-amber-700 dark:hover:!bg-amber-700 dark:!text-white border-0',
+    className: '!bg-amber-700 hover:!bg-amber-700 !text-white dark:!bg-amber-700 dark:hover:!bg-amber-700 dark:!text-white border-0',
   },
   completed: {
     label: 'Terminé',
-    className: '!bg-green-600 hover:!bg-green-600 !text-white dark:!bg-green-700 dark:hover:!bg-green-700 dark:!text-white border-0',
+    className: '!bg-green-700 hover:!bg-green-700 !text-white dark:!bg-green-700 dark:hover:!bg-green-700 dark:!text-white border-0',
   },
   cancelled: {
     label: 'Annulé',

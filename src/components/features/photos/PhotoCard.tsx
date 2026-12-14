@@ -87,7 +87,7 @@ export function PhotoCard({
       ) : (
         <img
           src={resolveUrl(photo.thumbnail_url || photo.url)}
-          alt={photo.caption || photo.original_name}
+          alt={photo.caption?.trim() || 'Photo de l’événement'}
           className="h-full w-full object-cover transition-transform group-hover:scale-105"
           onError={() => setImageError(true)}
           loading="lazy"

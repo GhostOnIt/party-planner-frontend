@@ -100,6 +100,8 @@ export function EventCardGrid({
         <div className="relative w-full h-full">
           {event.image ? (
             <img
+              loading="lazy"
+              decoding="async"
               src={event.image}
               alt={event.name}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
